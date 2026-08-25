@@ -1,0 +1,11 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Personal travel-record backups
+exports/
+*.travel-history.json
+
+# Local editor settings
+.idea/
+.vscode/

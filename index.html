@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <title>travel-history-map-cn</title>
+    <link rel="stylesheet" href="./styles.css?v=3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <h1>travel-history-map-cn</h1>
+        <div class="file-actions">
+          <label class="action-button">导入<input id="import-input" type="file" accept="application/json" /></label>
+          <button id="export-button" class="action-button" type="button">导出</button>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="旅行地图与记录面板">
+        <div class="map-card">
+          <div class="map-toolbar">
+            <div class="toolbar-left">
+              <div class="segmented" role="group" aria-label="行政区层级">
+                <button class="level-button active" data-level="province" type="button">省级</button>
+                <button class="level-button" data-level="city" type="button">市级</button>
+              </div>
+              <label class="toggle-control"><input id="label-toggle" type="checkbox" /><span>显示名称</span></label>
+            </div>
+            <div class="legend" aria-label="地图图例">
+              <span><i class="legend-mark score-0"></i>未访问</span>
+              <span><i class="legend-mark score-1"></i>路过</span>
+              <span><i class="legend-mark score-2"></i>访问</span>
+              <span><i class="legend-mark score-3"></i>住宿</span>
+              <span><i class="legend-mark score-4"></i>长居</span>
+            </div>
+          </div>
+          <div id="map-stage" class="map-stage" aria-live="polite"><div class="loading">正在绘制地图…</div></div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="stats" aria-label="旅行统计">
+            <p class="panel-label">旅行进度</p>
+            <div class="stat-row"><strong id="visited-count">0</strong><span id="visited-unit">/ 34 个省级地区</span></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="score-total"><span id="coverage-text">开始点亮你的地图</span><strong id="total-score">0</strong><small id="score-max">/ 136 分</small></div>
+          </section>
+
+          <section class="navigator" aria-labelledby="navigator-title">
+            <div class="section-heading">
+              <div><p class="panel-label">行政区目录</p><h2 id="navigator-title">选择地区</h2></div>
+              <div class="nav-actions">
+                <button id="reset-view-button" class="back-button" type="button" hidden>返回全国</button>
+                <button id="region-back-button" class="back-button" type="button" hidden>返回省级</button>
+              </div>
+            </div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="region-search" type="search" placeholder="搜索省级地区" autocomplete="off" /></label>
+            <div id="region-list" class="region-list" role="listbox" aria-label="行政区列表"></div>
+          </section>
+
+          <section class="editor" aria-labelledby="editor-title">
+            <p class="panel-label">旅行状态</p>
+            <h2 id="editor-title">尚未选择地区</h2>
+            <p id="editor-description">点击地图或行政区目录开始记录。</p>
+            <div id="editor-form" class="editor-form" hidden>
+              <div class="status-picker" role="group" aria-label="旅行程度">
+                <button class="status-option" type="button" data-score="0"><span class="status-score score-0">0</span><span class="status-copy"><b>未访问</b><small>尚未踏足</small></span></button>
+                <button class="status-option" type="button" data-score="1"><span class="status-score score-1">1</span><span class="status-copy"><b>路过</b><small>途经或短暂停留</small></span></button>
+                <button class="status-option" type="button" data-score="2"><span class="status-score score-2">2</span><span class="status-copy"><b>访问</b><small>曾在这里走过</small></span></button>
+                <button class="status-option" type="button" data-score="3"><span class="status-score score-3">3</span><span class="status-copy"><b>住宿</b><small>曾在这里过夜</small></span></button>
+                <button class="status-option" type="button" data-score="4"><span class="status-score score-4">4</span><span class="status-copy"><b>长居</b><small>生活过一段时间</small></span></button>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="./app.js?v=3"></script>
+  </body>
+</html>
